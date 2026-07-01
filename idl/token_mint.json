@@ -1,0 +1,58 @@
+{
+  "address": "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+  "metadata": {
+    "name": "token_mint",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Simple SPL token mint program with Metaplex metadata"
+  },
+  "instructions": [
+    {
+      "name": "create_mint",
+      "discriminator": [162, 215, 193, 99, 233, 230, 197, 2],
+      "args": [
+        { "name": "decimals", "type": "u8" }
+      ],
+      "accounts": [
+        { "name": "payer", "mut": true, "signer": true },
+        { "name": "mint", "mut": true },
+        { "name": "token_account", "mut": true },
+        { "name": "token_program", "mut": false },
+        { "name": "system_program", "mut": false },
+        { "name": "rent", "mut": false }
+      ]
+    },
+    {
+      "name": "mint_tokens",
+      "discriminator": [45, 118, 84, 217, 227, 185, 210, 31],
+      "args": [
+        { "name": "amount", "type": "u64" }
+      ],
+      "accounts": [
+        { "name": "mint", "mut": true },
+        { "name": "destination", "mut": true },
+        { "name": "authority", "mut": true, "signer": true },
+        { "name": "token_program", "mut": false }
+      ]
+    },
+    {
+      "name": "create_metadata",
+      "discriminator": [161, 202, 99, 61, 199, 176, 224, 98],
+      "args": [
+        { "name": "name", "type": "string" },
+        { "name": "symbol", "type": "string" },
+        { "name": "uri", "type": "string" }
+      ],
+      "accounts": [
+        { "name": "payer", "mut": true, "signer": true },
+        { "name": "mint", "mut": true },
+        { "name": "metadata", "mut": true },
+        { "name": "token_metadata_program", "mut": false },
+        { "name": "system_program", "mut": false },
+        { "name": "rent", "mut": false }
+      ]
+    }
+  ],
+  "types": [],
+  "errors": []
+}
